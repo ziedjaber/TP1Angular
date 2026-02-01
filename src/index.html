@@ -1,13 +1,600 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
 <head>
-  <meta charset="utf-8">
-  <title>HelloTailwind</title>
-  <base href="/">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Frameworks vs Libraries – The Ultimate Guide</title>
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+  
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            primary: {
+              50:  '#f0f9ff',
+              100: '#e0f2fe',
+              200: '#bae6fd',
+              300: '#7dd3fc',
+              400: '#38bdf8',
+              500: '#0ea5e9',
+              600: '#0284c7',
+              700: '#0369a1',
+              800: '#075985',
+              900: '#0c4a6e',
+            },
+          },
+          keyframes: {
+            fadeInUp: {
+              '0%': { opacity: '0', transform: 'translateY(20px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' }
+            },
+            blobFloat: {
+              '0%, 100%': { transform: 'translate(0, 0) rotate(0deg)' },
+              '33%': { transform: 'translate(60px, -50px) rotate(4deg)' },
+              '66%': { transform: 'translate(-40px, 60px) rotate(-4deg)' }
+            }
+          },
+          animation: {
+            fadeInUp: 'fadeInUp 0.9s ease-out forwards',
+            blobFloat: 'blobFloat 28s ease-in-out infinite'
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    .section-padding {
+      @apply py-20 lg:py-32 px-6 sm:px-10 lg:px-12;
+    }
+    .card-hover {
+      transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .card-hover:hover {
+      transform: translateY(-12px);
+      box-shadow: 0 32px 64px -12px rgba(0, 0, 0, 0.14);
+    }
+    .dark .card-hover:hover {
+      box-shadow: 0 32px 64px -12px rgba(0, 0, 0, 0.5);
+    }
+
+    /* Animated background - subtle & professional */
+    .animated-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+    }
+    .bg-blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(140px);
+      opacity: 0.18;
+      animation: blobFloat linear infinite;
+    }
+    .blob-1 { width: 800px; height: 800px; background: #0ea5e9; top: -350px; left: -250px; animation-delay: 0s; }
+    .blob-2 { width: 650px; height: 650px; background: #0284c7; bottom: -250px; right: -200px; animation-delay: 8s; }
+    .blob-3 { width: 550px; height: 550px; background: #0369a1; top: 35%; left: 45%; animation-delay: 16s; }
+    .blob-4 { width: 600px; height: 600px; background: #38bdf8; top: 15%; right: 5%; animation-delay: 24s; }
+    .dark .bg-blob { opacity: 0.08; }
+
+    /* Code blocks */
+    pre {
+      @apply bg-slate-950/95 text-slate-100 p-6 rounded-xl overflow-x-auto border border-slate-800 shadow-inner;
+      font-size: 0.925rem;
+      line-height: 1.7;
+    }
+    .dark pre {
+      @apply border-slate-700;
+    }
+
+    /* Mobile menu */
+    #mobileMenu {
+      transition: transform 0.3s ease;
+    }
+  </style>
 </head>
-<body>
-  <app-root></app-root>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-200 font-sans antialiased relative min-h-screen">
+
+  <!-- Animated Background -->
+  <div class="animated-bg">
+    <div class="bg-blob blob-1"></div>
+    <div class="bg-blob blob-2"></div>
+    <div class="bg-blob blob-3"></div>
+    <div class="bg-blob blob-4"></div>
+  </div>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-50 bg-white/80 dark:bg-slate-950/80 backdrop-blur-lg border-b border-slate-200/60 dark:border-slate-800/60">
+    <div class="max-w-7xl mx-auto px-6 sm:px-10 lg:px-12 py-5 flex items-center justify-between">
+      <h1 class="text-2xl font-bold tracking-tight text-primary-700 dark:text-primary-400">Frameworks vs Libraries</h1>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden lg:flex items-center gap-10 text-sm font-medium">
+        <a href="#comparison" class="hover:text-primary-600 dark:hover:text-primary-400 transition">Comparison</a>
+        <a href="#table" class="hover:text-primary-600 dark:hover:text-primary-400 transition">Table</a>
+        <a href="#examples" class="hover:text-primary-600 dark:hover:text-primary-400 transition">Examples</a>
+        <a href="#choice" class="hover:text-primary-600 dark:hover:text-primary-400 transition">When to Choose</a>
+        <a href="#code" class="hover:text-primary-600 dark:hover:text-primary-400 transition">Code Demo</a>
+      </nav>
+
+      <div class="flex items-center gap-4">
+        <!-- Theme Toggle Button -->
+        <button id="themeToggle" class="p-3 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition flex items-center gap-2 text-sm font-medium" aria-label="Toggle theme">
+          <i data-lucide="moon" class="w-5 h-5"></i>
+          <span class="hidden sm:inline">Dark Mode</span>
+        </button>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobileMenuBtn" class="lg:hidden p-3 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+          <i data-lucide="menu" class="w-6 h-6"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="fixed inset-x-0 top-full bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 shadow-xl transform translate-y-[-100%] lg:hidden">
+      <nav class="flex flex-col py-6 px-8 gap-6 text-lg font-medium">
+        <a href="#comparison" class="hover:text-primary-600 dark:hover:text-primary-400 transition">Comparison</a>
+        <a href="#table" class="hover:text-primary-600 dark:hover:text-primary-400 transition">Table</a>
+        <a href="#examples" class="hover:text-primary-600 dark:hover:text-primary-400 transition">Examples</a>
+        <a href="#choice" class="hover:text-primary-600 dark:hover:text-primary-400 transition">When to Choose</a>
+        <a href="#code" class="hover:text-primary-600 dark:hover:text-primary-400 transition">Code Demo</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="section-padding">
+    <div class="max-w-5xl mx-auto text-center">
+      <h2 class="text-5xl sm:text-6xl lg:text-7xl font-bold tracking-tight mb-8">
+        Frameworks <span class="text-primary-600 dark:text-primary-400">vs</span> Libraries
+      </h2>
+      <p class="text-xl lg:text-2xl text-slate-600 dark:text-slate-400 max-w-4xl mx-auto mb-12">
+        Understand the core difference to build scalable, maintainable applications with confidence.
+      </p>
+      <div class="flex flex-wrap justify-center gap-6">
+        <a href="#comparison" class="inline-flex items-center px-9 py-5 bg-primary-600 hover:bg-primary-700 text-white font-semibold rounded-2xl shadow-xl transition">
+          Start Exploring <i data-lucide="arrow-down" class="w-6 h-6 ml-3"></i>
+        </a>
+        <a href="#examples" class="inline-flex items-center px-9 py-5 border-2 border-primary-600 text-primary-700 dark:text-primary-400 hover:bg-primary-50 dark:hover:bg-primary-950/30 font-semibold rounded-2xl transition">
+          View Real Tools
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Comparison -->
+  <section id="comparison" class="section-padding bg-white dark:bg-slate-900">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-20">
+        <span class="inline-block px-6 py-2 bg-primary-100 dark:bg-primary-950/40 text-primary-700 dark:text-primary-300 rounded-full text-sm font-bold mb-6">Core Concept</span>
+        <h2 class="text-4xl sm:text-5xl font-bold mb-6">Inversion of Control</h2>
+        <p class="text-lg text-slate-600 dark:text-slate-400 max-w-3xl mx-auto">The fundamental principle that separates the two.</p>
+      </div>
+
+      <div class="grid lg:grid-cols-2 gap-12">
+        <div class="card-hover bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-3xl p-12 shadow-xl">
+          <div class="flex items-center gap-6 mb-10">
+            <i data-lucide="layers" class="w-14 h-14 text-primary-600"></i>
+            <h3 class="text-3xl font-bold text-primary-700 dark:text-primary-300">Framework</h3>
+          </div>
+          <p class="text-xl mb-10 text-slate-600 dark:text-slate-300 leading-relaxed">
+            Opinionated structure and full ecosystem.<br>
+            <strong class="text-primary-700 dark:text-primary-300">Framework calls your code.</strong>
+          </p>
+          <ul class="space-y-6 text-lg">
+            <li class="flex gap-5"><i data-lucide="check-circle-2" class="w-7 h-7 text-primary-500 flex-shrink-0"></i><span>Built-in routing, state, CLI</span></li>
+            <li class="flex gap-5"><i data-lucide="check-circle-2" class="w-7 h-7 text-primary-500 flex-shrink-0"></i><span>Convention over configuration</span></li>
+            <li class="flex gap-5"><i data-lucide="check-circle-2" class="w-7 h-7 text-primary-500 flex-shrink-0"></i><span>Team consistency & fast onboarding</span></li>
+          </ul>
+        </div>
+
+        <div class="card-hover bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-3xl p-12 shadow-xl">
+          <div class="flex items-center gap-6 mb-10">
+            <i data-lucide="puzzle" class="w-14 h-14 text-primary-600"></i>
+            <h3 class="text-3xl font-bold text-primary-700 dark:text-primary-300">Library</h3>
+          </div>
+          <p class="text-xl mb-10 text-slate-600 dark:text-slate-300 leading-relaxed">
+            Focused, reusable utilities.<br>
+            <strong class="text-primary-700 dark:text-primary-300">You call the library.</strong>
+          </p>
+          <ul class="space-y-6 text-lg">
+            <li class="flex gap-5"><i data-lucide="check-circle-2" class="w-7 h-7 text-primary-500 flex-shrink-0"></i><span>Full architectural control</span></li>
+            <li class="flex gap-5"><i data-lucide="check-circle-2" class="w-7 h-7 text-primary-500 flex-shrink-0"></i><span>Mix best-in-class tools</span></li>
+            <li class="flex gap-5"><i data-lucide="check-circle-2" class="w-7 h-7 text-primary-500 flex-shrink-0"></i><span>Lightweight & flexible</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Table -->
+  <section id="table" class="section-padding bg-slate-50 dark:bg-slate-950">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-20">
+        <span class="inline-block px-6 py-2 bg-primary-100 dark:bg-primary-950/40 text-primary-700 dark:text-primary-300 rounded-full text-sm font-bold mb-6">Detailed Analysis</span>
+        <h2 class="text-4xl sm:text-5xl font-bold mb-6">Side-by-Side Comparison</h2>
+        <p class="text-lg text-slate-600 dark:text-slate-400">Click headers to sort</p>
+      </div>
+
+      <div class="overflow-x-auto rounded-3xl border border-slate-200 dark:border-slate-700 shadow-xl bg-white dark:bg-slate-900">
+        <table id="comparisonTable" class="w-full">
+          <thead class="bg-primary-700 text-white">
+            <tr>
+              <th class="p-8 text-left"><button data-sort="0" class="font-bold text-lg">Aspect</button></th>
+              <th class="p-8 text-left"><button data-sort="1" class="font-bold text-lg">Framework</button></th>
+              <th class="p-8 text-left"><button data-sort="2" class="font-bold text-lg">Library</button></th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200 dark:divide-slate-800 text-lg">
+            <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition">
+              <td class="p-8 font-medium">Control Flow</td>
+              <td class="p-8">Framework calls your code</td>
+              <td class="p-8">You call the library</td>
+            </tr>
+            <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition">
+              <td class="p-8 font-medium">Flexibility</td>
+              <td class="p-8">Limited (opinionated)</td>
+              <td class="p-8">Very high</td>
+            </tr>
+            <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition">
+              <td class="p-8 font-medium">Learning Curve</td>
+              <td class="p-8">Steep initially, then smooth</td>
+              <td class="p-8">Gentle & incremental</td>
+            </tr>
+            <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition">
+              <td class="p-8 font-medium">Best For</td>
+              <td class="p-8">Large teams, complex apps</td>
+              <td class="p-8">Custom needs, flexibility</td>
+            </tr>
+            <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition">
+              <td class="p-8 font-medium">Tooling</td>
+              <td class="p-8">Integrated ecosystem</td>
+              <td class="p-8">Mix third-party tools</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Examples -->
+  <section id="examples" class="section-padding bg-white dark:bg-slate-900">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center mb-20">
+        <span class="inline-block px-6 py-2 bg-primary-100 dark:bg-primary-950/40 text-primary-700 dark:text-primary-300 rounded-full text-sm font-bold mb-6">Popular Tools</span>
+        <h2 class="text-4xl sm:text-5xl font-bold mb-6">Real-World Frameworks & Libraries</h2>
+      </div>
+
+      <h3 class="text-3xl font-bold mb-12 text-center text-primary-700 dark:text-primary-300">Frameworks</h3>
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-10 mb-20">
+        <!-- Next.js -->
+        <div class="card-hover bg-white dark:bg-slate-800 rounded-3xl overflow-hidden shadow-xl border border-slate-200 dark:border-slate-700">
+          <div class="bg-primary-700 p-12 text-white text-center">
+            <img src="https://simpleicons.org/icons/nextjs.svg" alt="Next.js Logo" class="w-48 h-48 mx-auto dark:invert" />
+            <p class="mt-8 text-xl font-semibold">React Full-Stack Framework</p>
+          </div>
+          <div class="p-10">
+            <p class="mb-8 text-slate-600 dark:text-slate-300">SSR, SSG, API routes, file-based routing, optimization.</p>
+            <pre><code>// app/page.tsx
+export default function Home() {
+  return <h1>Welcome to Next.js</h1>;
+}</code></pre>
+          </div>
+        </div>
+
+        <!-- Angular -->
+        <div class="card-hover bg-white dark:bg-slate-800 rounded-3xl overflow-hidden shadow-xl border border-slate-200 dark:border-slate-700">
+          <div class="bg-primary-700 p-12 text-white text-center">
+            <img src="https://simpleicons.org/icons/angular.svg" alt="Angular Logo" class="w-48 h-48 mx-auto dark:invert" />
+            <p class="mt-8 text-xl font-semibold">Enterprise Framework</p>
+          </div>
+          <div class="p-10">
+            <p class="mb-8 text-slate-600 dark:text-slate-300">DI, RxJS, CLI, forms, testing.</p>
+            <pre><code>@Component({
+  selector: 'app-root',
+  template: '<h1>Hello Angular</h1>'
+})
+export class AppComponent {}</code></pre>
+          </div>
+        </div>
+
+        <!-- NestJS -->
+        <div class="card-hover bg-white dark:bg-slate-800 rounded-3xl overflow-hidden shadow-xl border border-slate-200 dark:border-slate-700">
+          <div class="bg-primary-700 p-12 text-white text-center">
+            <img src="https://simpleicons.org/icons/nestjs.svg" alt="NestJS Logo" class="w-48 h-48 mx-auto dark:invert" />
+            <p class="mt-8 text-xl font-semibold">Node.js Backend Framework</p>
+          </div>
+          <div class="p-10">
+            <p class="mb-8 text-slate-600 dark:text-slate-300">Modular, decorator-based, TypeScript-first.</p>
+            <pre><code>@Controller('users')
+export class UsersController {
+  @Get()
+  findAll() { return 'All users'; }
+}</code></pre>
+          </div>
+        </div>
+
+        <!-- Nuxt -->
+        <div class="card-hover bg-white dark:bg-slate-800 rounded-3xl overflow-hidden shadow-xl border border-slate-200 dark:border-slate-700">
+          <div class="bg-primary-700 p-12 text-white text-center">
+            <img src="https://simpleicons.org/icons/nuxtdotjs.svg" alt="Nuxt Logo" class="w-48 h-48 mx-auto dark:invert" />
+            <p class="mt-8 text-xl font-semibold">Vue Full-Stack Framework</p>
+          </div>
+          <div class="p-10">
+            <p class="mb-8 text-slate-600 dark:text-slate-300">SSR, auto-routing, modules.</p>
+            <pre><code>// pages/index.vue
+<template><h1>Hello Nuxt</h1></template></code></pre>
+          </div>
+        </div>
+
+        <!-- Remix -->
+        <div class="card-hover bg-white dark:bg-slate-800 rounded-3xl overflow-hidden shadow-xl border border-slate-200 dark:border-slate-700">
+          <div class="bg-primary-700 p-12 text-white text-center">
+            <img src="https://simpleicons.org/icons/remix.svg" alt="Remix Logo" class="w-48 h-48 mx-auto dark:invert" />
+            <p class="mt-8 text-xl font-semibold">React Full-Stack Framework</p>
+          </div>
+          <div class="p-10">
+            <p class="mb-8 text-slate-600 dark:text-slate-300">Nested routing, data loading.</p>
+            <pre><code>// app/routes/index.tsx
+export default function Index() {
+  return <h1>Hello Remix</h1>;
+}</code></pre>
+          </div>
+        </div>
+
+        <!-- SvelteKit -->
+        <div class="card-hover bg-white dark:bg-slate-800 rounded-3xl overflow-hidden shadow-xl border border-slate-200 dark:border-slate-700">
+          <div class="bg-primary-700 p-12 text-white text-center">
+            <img src="https://simpleicons.org/icons/svelte.svg" alt="SvelteKit Logo" class="w-48 h-48 mx-auto dark:invert" />
+            <p class="mt-8 text-xl font-semibold">Svelte Framework</p>
+          </div>
+          <div class="p-10">
+            <p class="mb-8 text-slate-600 dark:text-slate-300">File-based routing, minimal bundle.</p>
+            <pre><code>// src/routes/+page.svelte
+<h1>Hello SvelteKit</h1></code></pre>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="text-3xl font-bold mb-12 text-center text-primary-700 dark:text-primary-300">Libraries</h3>
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-10">
+        <!-- React -->
+        <div class="card-hover bg-white dark:bg-slate-800 rounded-3xl overflow-hidden shadow-xl border border-slate-200 dark:border-slate-700">
+          <div class="bg-primary-700 p-12 text-white text-center">
+            <img src="https://simpleicons.org/icons/react.svg" alt="React Logo" class="w-48 h-48 mx-auto dark:invert" />
+            <p class="mt-8 text-xl font-semibold">UI Library</p>
+          </div>
+          <div class="p-10">
+            <p class="mb-8 text-slate-600 dark:text-slate-300">Component-based with hooks.</p>
+            <pre><code>function App() {
+  return <h1>Hello React</h1>;
+}</code></pre>
+          </div>
+        </div>
+
+        <!-- Vue -->
+        <div class="card-hover bg-white dark:bg-slate-800 rounded-3xl overflow-hidden shadow-xl border border-slate-200 dark:border-slate-700">
+          <div class="bg-primary-700 p-12 text-white text-center">
+            <img src="https://simpleicons.org/icons/vuedotjs.svg" alt="Vue Logo" class="w-48 h-48 mx-auto dark:invert" />
+            <p class="mt-8 text-xl font-semibold">Progressive UI Library</p>
+          </div>
+          <div class="p-10">
+            <p class="mb-8 text-slate-600 dark:text-slate-300">Reactive components.</p>
+            <pre><code><template>
+  <h1>{{ msg }}</h1>
+</template>
+<script>
+export default { data: () => ({ msg: 'Hello Vue' }) }
+</script></code></pre>
+          </div>
+        </div>
+
+        <!-- Express -->
+        <div class="card-hover bg-white dark:bg-slate-800 rounded-3xl overflow-hidden shadow-xl border border-slate-200 dark:border-slate-700">
+          <div class="bg-primary-700 p-12 text-white text-center">
+            <img src="https://simpleicons.org/icons/express.svg" alt="Express Logo" class="w-48 h-48 mx-auto dark:invert" />
+            <p class="mt-8 text-xl font-semibold">Web Server Library</p>
+          </div>
+          <div class="p-10">
+            <p class="mb-8 text-slate-600 dark:text-slate-300">Minimal routing & middleware.</p>
+            <pre><code>app.get('/', (req, res) => {
+  res.send('Hello Express');
+});</code></pre>
+          </div>
+        </div>
+
+        <!-- Axios -->
+        <div class="card-hover bg-white dark:bg-slate-800 rounded-3xl overflow-hidden shadow-xl border border-slate-200 dark:border-slate-700">
+          <div class="bg-primary-700 p-12 text-white text-center">
+            <img src="https://simpleicons.org/icons/axios.svg" alt="Axios Logo" class="w-48 h-48 mx-auto dark:invert" />
+            <p class="mt-8 text-xl font-semibold">HTTP Client</p>
+          </div>
+          <div class="p-10">
+            <p class="mb-8 text-slate-600 dark:text-slate-300">Promise-based requests.</p>
+            <pre><code>axios.get('/user')
+  .then(res => console.log(res.data));</code></pre>
+          </div>
+        </div>
+
+        <!-- Lodash -->
+        <div class="card-hover bg-white dark:bg-slate-800 rounded-3xl overflow-hidden shadow-xl border border-slate-200 dark:border-slate-700">
+          <div class="bg-primary-700 p-12 text-white text-center">
+            <img src="https://simpleicons.org/icons/lodash.svg" alt="Lodash Logo" class="w-48 h-48 mx-auto dark:invert" />
+            <p class="mt-8 text-xl font-semibold">Utility Library</p>
+          </div>
+          <div class="p-10">
+            <p class="mb-8 text-slate-600 dark:text-slate-300">Functional utilities.</p>
+            <pre><code>_.debounce(fn, 300);</code></pre>
+          </div>
+        </div>
+
+        <!-- Three.js -->
+        <div class="card-hover bg-white dark:bg-slate-800 rounded-3xl overflow-hidden shadow-xl border border-slate-200 dark:border-slate-700">
+          <div class="bg-primary-700 p-12 text-white text-center">
+            <img src="https://simpleicons.org/icons/threedotjs.svg" alt="Three.js Logo" class="w-48 h-48 mx-auto dark:invert" />
+            <p class="mt-8 text-xl font-semibold">3D Graphics Library</p>
+          </div>
+          <div class="p-10">
+            <p class="mb-8 text-slate-600 dark:text-slate-300">WebGL rendering.</p>
+            <pre><code>const geometry = new THREE.BoxGeometry();
+const material = new THREE.MeshBasicMaterial();</code></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- When to Choose -->
+  <section id="choice" class="section-padding bg-slate-50 dark:bg-slate-950">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-20">
+        <span class="inline-block px-6 py-2 bg-primary-100 dark:bg-primary-950/40 text-primary-700 dark:text-primary-300 rounded-full text-sm font-bold mb-6">Decision Guide</span>
+        <h2 class="text-4xl sm:text-5xl font-bold mb-6">When to Choose Each</h2>
+      </div>
+
+      <div class="grid lg:grid-cols-2 gap-12">
+        <div class="card-hover bg-white dark:bg-slate-800 rounded-3xl p-12 shadow-xl border border-slate-200 dark:border-slate-700">
+          <h3 class="text-3xl font-bold mb-10 text-primary-700 dark:text-primary-300">Use a Framework When…</h3>
+          <ul class="space-y-8 text-lg">
+            <li class="flex gap-6"><i data-lucide="arrow-right-circle" class="w-8 h-8 text-primary-500 flex-shrink-0"></i><span>Rapid development with best practices</span></li>
+            <li class="flex gap-6"><i data-lucide="arrow-right-circle" class="w-8 h-8 text-primary-500 flex-shrink-0"></i><span>Large team consistency</span></li>
+            <li class="flex gap-6"><i data-lucide="arrow-right-circle" class="w-8 h-8 text-primary-500 flex-shrink-0"></i><span>Built-in full-stack features</span></li>
+          </ul>
+        </div>
+
+        <div class="card-hover bg-white dark:bg-slate-800 rounded-3xl p-12 shadow-xl border border-slate-200 dark:border-slate-700">
+          <h3 class="text-3xl font-bold mb-10 text-primary-700 dark:text-primary-300">Use a Library When…</h3>
+          <ul class="space-y-8 text-lg">
+            <li class="flex gap-6"><i data-lucide="arrow-right-circle" class="w-8 h-8 text-primary-500 flex-shrink-0"></i><span>Full architectural control</span></li>
+            <li class="flex gap-6"><i data-lucide="arrow-right-circle" class="w-8 h-8 text-primary-500 flex-shrink-0"></i><span>Custom or small projects</span></li>
+            <li class="flex gap-6"><i data-lucide="arrow-right-circle" class="w-8 h-8 text-primary-500 flex-shrink-0"></i><span>Mix best tools freely</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Code Demo -->
+  <section id="code" class="section-padding bg-white dark:bg-slate-900">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-20">
+        <span class="inline-block px-6 py-2 bg-primary-100 dark:bg-primary-950/40 text-primary-700 dark:text-primary-300 rounded-full text-sm font-bold mb-6">Live Comparison</span>
+        <h2 class="text-4xl sm:text-5xl font-bold mb-6">Same Task, Different Approach</h2>
+        <p class="text-lg text-slate-600 dark:text-slate-400">Simple API endpoint</p>
+      </div>
+
+      <div class="grid lg:grid-cols-2 gap-12">
+        <div class="card-hover bg-white dark:bg-slate-800 rounded-3xl p-12 shadow-xl border border-slate-200 dark:border-slate-700">
+          <h4 class="text-2xl font-bold mb-8 text-primary-700 dark:text-primary-300">Next.js (Framework)</h4>
+          <pre><code>// app/api/hello/route.ts
+export async function GET() {
+  return Response.json({ message: 'Hello from Next.js!' });
+}</code></pre>
+        </div>
+
+        <div class="card-hover bg-white dark:bg-slate-800 rounded-3xl p-12 shadow-xl border border-slate-200 dark:border-slate-700">
+          <h4 class="text-2xl font-bold mb-8 text-primary-700 dark:text-primary-300">Express (Library)</h4>
+          <pre><code>import express from 'express';
+const app = express();
+
+app.get('/hello', (req, res) => {
+  res.json({ message: 'Hello from Express!' });
+});
+
+app.listen(3000);</code></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section-padding bg-primary-700 text-white">
+    <div class="max-w-5xl mx-auto text-center">
+      <h2 class="text-5xl font-bold mb-8">Ready to Choose Wisely?</h2>
+      <p class="text-xl mb-12 opacity-90">Master the difference and build better apps.</p>
+      <a href="#comparison" class="inline-flex items-center px-10 py-6 bg-white text-primary-700 font-bold text-lg rounded-2xl hover:bg-slate-100 transition">
+        Explore Again <i data-lucide="rocket" class="w-7 h-7 ml-4"></i>
+      </a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-12 text-center text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-900">
+    <p class="text-sm">© 2026 • Frameworks vs Libraries Guide</p>
+  </footer>
+
+  <!-- Scripts -->
+  <script>
+    lucide.createIcons();
+
+    // Theme Toggle
+    const toggle = document.getElementById('themeToggle');
+    const html = document.documentElement;
+
+    if (localStorage.theme === 'dark' || (!localStorage.theme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+      html.classList.add('dark');
+      toggle.innerHTML = '<i data-lucide="sun" class="w-5 h-5"></i><span class="hidden sm:inline">Light Mode</span>';
+    } else {
+      toggle.innerHTML = '<i data-lucide="moon" class="w-5 h-5"></i><span class="hidden sm:inline">Dark Mode</span>';
+    }
+
+    toggle.addEventListener('click', () => {
+      html.classList.toggle('dark');
+      localStorage.theme = html.classList.contains('dark') ? 'dark' : 'light';
+      lucide.createIcons();
+      toggle.innerHTML = html.classList.contains('dark')
+        ? '<i data-lucide="sun" class="w-5 h-5"></i><span class="hidden sm:inline">Light Mode</span>'
+        : '<i data-lucide="moon" class="w-5 h-5"></i><span class="hidden sm:inline">Dark Mode</span>';
+    });
+
+    // Mobile Menu
+    const mobileBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    mobileBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('translate-y-0');
+      mobileMenu.classList.toggle('translate-y-[-100%]');
+      const icon = mobileBtn.querySelector('i');
+      icon.setAttribute('data-lucide', mobileMenu.classList.contains('translate-y-0') ? 'x' : 'menu');
+      lucide.createIcons();
+    });
+
+    // Sortable Table
+    document.querySelectorAll('#comparisonTable th button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const index = parseInt(btn.dataset.sort);
+        const table = btn.closest('table');
+        const tbody = table.querySelector('tbody');
+        const rows = Array.from(tbody.querySelectorAll('tr'));
+
+        const isAsc = !btn.classList.contains('sort-asc');
+        table.querySelectorAll('th button').forEach(b => b.classList.remove('sort-asc', 'sort-desc'));
+        btn.classList.add(isAsc ? 'sort-asc' : 'sort-desc');
+
+        rows.sort((a, b) => {
+          const aText = a.children[index].textContent.trim();
+          const bText = b.children[index].textContent.trim();
+          return isAsc ? aText.localeCompare(bText) : bText.localeCompare(aText);
+        });
+
+        rows.forEach(row => tbody.appendChild(row));
+      });
+    });
+  </script>
 </body>
 </html>
